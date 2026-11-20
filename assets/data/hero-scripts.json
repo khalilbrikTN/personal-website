@@ -6,8 +6,8 @@
    "chip": "Why hire Khalil?",
    "q": "Why hire Khalil as an AI engineer? Production LLM agents and RAG systems with real users",
    "queryPoint": [
-    0.418,
-    0.97
+    0.443,
+    0.18
    ],
    "hits": [
     {
@@ -42,8 +42,8 @@
    "chip": "Production experience?",
    "q": "Has Khalil deployed LLM and RAG systems to production for real users?",
    "queryPoint": [
-    0.39,
-    0.97
+    0.478,
+    0.143
    ],
    "hits": [
     {
@@ -78,8 +78,8 @@
    "chip": "Research?",
    "q": "Research publications: accepted IEEE conference papers",
    "queryPoint": [
-    0.929,
-    0.597
+    0.03,
+    0.247
    ],
    "hits": [
     {
@@ -110,48 +110,48 @@
    "answer": "Khalil published an IEEE ICGHIT paper on sustainable LLM training and inference in orbit [1]; is first author of an IEEE QCNC paper that cut WiFi localisation features by 90.4% with QUBO optimisation on D-Wave [2]; and is doing an Erasmus Mundus M.Sc. in advanced ML and optimisation in Genova and Compiègne [3]."
   },
   {
-   "id": "remote",
-   "chip": "Remote work?",
-   "q": "Can Khalil work remotely? Location, time zone and availability",
+   "id": "availability",
+   "chip": "Availability?",
+   "q": "When is Khalil available? Location, time zone and internship dates",
    "queryPoint": [
-    0.667,
-    0.97
+    0.03,
+    0.576
    ],
    "hits": [
     {
      "ref": "about",
-     "score": 0.64,
-     "point": 67,
+     "score": 0.54,
+     "point": 66,
      "title": "Based in Genova, Italy (CET)",
-     "metric": "remote · available now",
+     "metric": "internship · Jun–Aug 2027 · Europe",
      "href": "#contact"
     },
     {
      "ref": "diaspura",
-     "score": 0.46,
-     "point": 19,
+     "score": 0.34,
+     "point": 13,
      "title": "diasPÜra: RAG chatbot on AWS",
      "metric": "1,000+ users · still live",
      "href": "#xp-diaspura"
     },
     {
-     "ref": "thesis",
-     "score": 0.32,
-     "point": 39,
-     "title": "IEEE QCNC 2026: quantum AP selection",
-     "metric": "first author · −90.4% features",
-     "href": "#pub-qcnc"
+     "ref": "msc",
+     "score": 0.26,
+     "point": 51,
+     "title": "Education: Erasmus Mundus M.Sc. · AUC B.Sc.",
+     "metric": "Advanced ML & optimisation · GPA 3.7",
+     "href": "#education"
     }
    ],
-   "answer": "Khalil is based in Genova, Italy (CET), open to fully remote work and available immediately [1]; built and deployed a LLaMA RAG chatbot on AWS that still serves 1,000+ users [2]; and is first author of an IEEE QCNC paper that cut WiFi localisation features by 90.4% with QUBO optimisation on D-Wave [3]."
+   "answer": "Khalil is based in Genova, Italy (CET) and is seeking a June to August 2027 internship in Europe [1]; built and deployed a LLaMA RAG chatbot on AWS that still serves 1,000+ users [2]; and is doing an Erasmus Mundus M.Sc. in advanced ML and optimisation in Genova and Compiègne [3]."
   },
   {
    "id": "stack",
    "chip": "Tech stack?",
    "q": "Which LLM frameworks and tools does Khalil use?",
    "queryPoint": [
-    0.373,
-    0.97
+    0.475,
+    0.116
    ],
    "hits": [
     {

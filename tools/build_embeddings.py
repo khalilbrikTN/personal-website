@@ -54,10 +54,10 @@ REFS = {
                say="built an ML vendor-recommendation system at EY that informed a $500K AI platform investment"),
     "adib": dict(group=2, href="#xp-adib", title="ADIB: NLP for security", metric="5,000+ users · +60% IAM efficiency",
                  say="built NLP data-leakage detection for 5,000+ users at ADIB bank"),
-    "about": dict(group=2, href="#contact", title="Based in Genova, Italy (CET)", metric="remote · available now",
-                  say="is based in Genova, Italy (CET), open to fully remote work and available immediately"),
-    "languages": dict(group=2, href="#contact", title="Languages", metric="English C1 · French B2 · Arabic native",
-                      say="works in English (C1) and French (B2) and speaks Arabic natively"),
+    "about": dict(group=2, href="#contact", title="Based in Genova, Italy (CET)", metric="internship · Jun–Aug 2027 · Europe",
+                  say="is based in Genova, Italy (CET) and is seeking a June to August 2027 internship in Europe"),
+    "languages": dict(group=2, href="#contact", title="Languages", metric="English C1 · French C1 · Arabic native",
+                      say="works in English and French (both C1) and speaks Arabic natively"),
 }
 
 # Statements about my work, all taken from my CV.
@@ -127,10 +127,10 @@ CORPUS = [
     ("adib", "Django automation for identity access management: 60% more efficient, 40% fewer errors."),
     ("adib", "Scraping pipeline aggregating 700,000 malicious IP addresses from threat intelligence feeds."),
     ("about", "Based in Genova, Italy, in the CET time zone."),
-    ("about", "Open to fully remote work."),
-    ("about", "Available to start immediately."),
-    ("about", "Works remotely across time zones."),
-    ("languages", "Speaks English at C1 level and French at B2 level."),
+    ("about", "Seeking a summer internship in Europe from June to August 2027."),
+    ("about", "Available for an internship from June to August 2027, alongside the M.Sc."),
+    ("about", "Has worked remotely across time zones."),
+    ("languages", "Speaks English and French at C1 level."),
     ("languages", "Native Arabic speaker, learning German and Italian."),
 ]
 
@@ -138,7 +138,7 @@ SCRIPTS = [
     dict(id="why-hire", chip="Why hire Khalil?", q="Why hire Khalil as an AI engineer? Production LLM agents and RAG systems with real users"),
     dict(id="production", chip="Production experience?", q="Has Khalil deployed LLM and RAG systems to production for real users?"),
     dict(id="research", chip="Research?", q="Research publications: accepted IEEE conference papers"),
-    dict(id="remote", chip="Remote work?", q="Can Khalil work remotely? Location, time zone and availability"),
+    dict(id="availability", chip="Availability?", q="When is Khalil available? Location, time zone and internship dates"),
     dict(id="stack", chip="Tech stack?", q="Which LLM frameworks and tools does Khalil use?"),
 ]
 TOP_K = 3

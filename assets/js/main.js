@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
             statusTextElement.style.color = "#10b981"; // Success Green
             indicatorElement.className = "status-indicator online";
         } else {
-            statusTextElement.textContent = "Open to remote AI roles";
+            statusTextElement.textContent = "Seeking a summer 2027 internship";
             statusTextElement.style.color = "#f59e0b"; // Amber
             indicatorElement.className = "status-indicator offline";
         }

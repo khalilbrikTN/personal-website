@@ -14,8 +14,8 @@ async function init() {
         || navigator.connection?.saveData === true;
 
     const [field, { scripts }] = await Promise.all([
-        fetch('assets/data/embeddings.json?v=2').then(r => r.json()),
-        fetch('assets/data/hero-scripts.json?v=2').then(r => r.json()),
+        fetch('assets/data/embeddings.json?v=3').then(r => r.json()),
+        fetch('assets/data/hero-scripts.json?v=3').then(r => r.json()),
     ]);
 
     const $ = sel => panel.querySelector(sel);

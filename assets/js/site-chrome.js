@@ -74,7 +74,7 @@
         const year = new Date().getFullYear();
         document.querySelectorAll('[data-site-footer]').forEach(footer => {
             footer.innerHTML = `
-        <p class="sf-status"><span class="sf-dot"></span> Open to remote work</p>
+        <p class="sf-status"><span class="sf-dot"></span> Seeking a June to August 2027 internship (Europe)</p>
         <p class="sf-links">
             <a href="${RESUME}" target="_blank">Resume</a>
             <a href="mailto:${EMAIL}">Email</a>
