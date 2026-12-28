@@ -1,286 +1,403 @@
-// Homepage interactions: copy-to-clipboard, local time, count-ups, micro-demos,
-// skill ↔ evidence highlighting, tile hover, citation flashes, command palette.
+// Homepage: the hero answer streams in like a grounded LLM response; hovering a citation [n]
+// slides its source card out beside it. Plus copy buttons, carousels, the clock and scroll reveals.
+// Re-streams the answer when the language changes (see site-chrome.js / i18n.js).
 (() => {
+    const root = document.documentElement;
+    const hero = document.querySelector('.hero');
+    const answer = document.getElementById('answer');
+    const pop = document.getElementById('cite-pop');
+    const srcData = document.querySelector('.src-data');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const canHover = matchMedia('(hover: hover)').matches;
+    // Checked per interaction (not once at load) so hybrid touch/mouse devices behave correctly
+    const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const say = window.t || (k => ({ copied: 'Email copied to clipboard', bib: 'BibTeX copied' })[k]);
 
-    // ── Toast + clipboard ───────────────────────────────────
-    const toast = document.getElementById('toast');
-    let toastTimer;
+    // ── Citation pop-out ───────────────────────────────
+    const setHot = (n, on) => document.querySelectorAll(`.claim[data-src="${n}"], .cite[data-src="${n}"]`)
+        .forEach(el => el.classList.toggle('is-hot', on));
+    const SEE_ARROW = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
 
-    function showToast(message) {
-        if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
-    }
-
-    async function copyText(text, message) {
-        try {
-            await navigator.clipboard.writeText(text);
-            showToast(message);
-        } catch {
-            showToast('Copy failed: ' + text);
+    let openFor = null, hideTimer = null;
+    // Cards slide out beside the paragraph (never over the sentence being read): in the space
+    // after the text column on wide screens, under the citation on narrow ones.
+    const place = cite => {
+        const h = hero.getBoundingClientRect();
+        const c = cite.getBoundingClientRect();
+        const t = answer.getBoundingClientRect();
+        const rtl = root.dir === 'rtl';
+        const pw = pop.offsetWidth, ph = pop.offsetHeight, gap = 20, pad = 8;
+        let side = rtl ? 'left' : 'right';
+        let left = rtl ? t.left - h.left - gap - pw : t.right - h.left + gap;
+        let top = c.top - h.top + c.height / 2 - ph / 2;
+        if (left < pad || left + pw > h.width - pad) {
+            side = 'below';
+            left = Math.min(Math.max(c.left - h.left + c.width / 2 - pw / 2, pad), h.width - pw - pad);
+            top = c.bottom - h.top + 10;
         }
-    }
-
-    document.querySelectorAll('[data-copy]').forEach(btn => {
-        btn.addEventListener('click', () => copyText(btn.dataset.copy, 'Email copied ✓'));
-    });
-
-    document.querySelectorAll('[data-copy-bib]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const tpl = document.getElementById(btn.dataset.copyBib);
-            if (tpl) copyText(tpl.innerHTML.trim(), 'BibTeX copied ✓');
-        });
-    });
-
-    // ── Genova local time ───────────────────────────────────
-    const timeEl = document.getElementById('genova-time');
-    if (timeEl) {
-        const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' });
-        const tick = () => { timeEl.textContent = fmt.format(new Date()); };
-        tick();
-        setInterval(tick, 30000);
-    }
-
-    // ── QUBO dots: build the grid (decorative) ──────────────
-    document.querySelectorAll('.dots[data-dots]').forEach(el => {
-        const total = +el.dataset.dots;
-        const keep = +el.dataset.keep;
-        const kept = new Set();
-        // deterministic spread so the 10% kept look scattered, not clustered
-        for (let i = 0; kept.size < keep; i++) kept.add((i * 37 + 11) % total);
-        el.innerHTML = Array.from({ length: total }, (_, i) => `<i${kept.has(i) ? ' class="keep"' : ''}></i>`).join('');
-        if (reduceMotion) el.classList.add('settled');
-    });
-
-    // ── Count-ups ───────────────────────────────────────────
-    function countUp(el) {
-        const target = +el.dataset.count;
-        const start = performance.now();
-        const dur = 600;
-        const step = now => {
-            const t = Math.min(1, (now - start) / dur);
-            const eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = Math.round(target * eased).toLocaleString('en-US');
-            if (t < 1) requestAnimationFrame(step);
+        pop.style.left = left + 'px';
+        pop.style.top = Math.max(top, pad) + 'px';
+        pop.dataset.side = side;
+    };
+    const openPop = cite => {
+        if (!pop || !srcData) return;
+        clearTimeout(hideTimer);
+        const n = cite.dataset.src;
+        const card = srcData.querySelector(`.src[data-src="${n}"]`);
+        if (!card) return;
+        if (openFor !== n) {
+            if (openFor) setHot(openFor, false);
+            const see = srcData.querySelector('.src-see');
+            pop.innerHTML = card.outerHTML +
+                `<a class="src-see" href="${card.dataset.href}">${see ? see.textContent : 'See the evidence'} ${SEE_ARROW}</a>`;
+            pop.classList.remove('is-open');
+            pop.hidden = false;
+            place(cite);
+            void pop.offsetWidth;
+            openFor = n;
+        }
+        pop.classList.add('is-open');
+        setHot(n, true);
+    };
+    const closePop = (now = false) => {
+        if (!pop) return;
+        clearTimeout(hideTimer);
+        const done = () => {
+            pop.classList.remove('is-open');
+            if (openFor) setHot(openFor, false);
+            openFor = null;
         };
-        requestAnimationFrame(step);
-    }
+        if (now) done(); else hideTimer = setTimeout(done, 160);
+    };
+    const citeOf = e => e.target.closest && e.target.closest('.hero-answer .cite');
 
-    // ── In-view: micro-demos + count-ups, once ──────────────
-    const demoTiles = document.querySelectorAll('.tile');
-    demoTiles.forEach(t => t.classList.add('demo-armed'));
-
-    if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                const el = entry.target;
-                el.classList.add('in-view');
-                if (!reduceMotion) el.querySelectorAll('[data-count]').forEach(countUp);
-                io.unobserve(el);
-            });
-        }, { threshold: 0.35 });
-        document.querySelectorAll('.tile, .xp-row').forEach(el => io.observe(el));
-    } else {
-        demoTiles.forEach(t => t.classList.add('in-view'));
-    }
-
-    // ── Agent architecture tabs ─────────────────────────────
-    const tabs = document.querySelectorAll('.agent-tabs [role="tab"]');
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-            document.querySelectorAll('[data-agent-panel]').forEach(p => {
-                p.hidden = p.dataset.agentPanel !== tab.dataset.agent;
-            });
-            // replay the flow animation on the newly shown panel
-            const tile = tab.closest('.tile');
-            tile.classList.remove('in-view');
-            void tile.offsetWidth;
-            tile.classList.add('in-view');
+    if (hero && pop) {
+        hero.addEventListener('mouseover', e => { const c = citeOf(e); if (c && canHover()) openPop(c); });
+        hero.addEventListener('mouseout', e => {
+            const c = citeOf(e);
+            if (c && canHover() && !(e.relatedTarget && pop.contains(e.relatedTarget))) closePop();
         });
-    });
-
-    // ── Skill ↔ evidence highlighting ───────────────────────
-    const evidence = [...document.querySelectorAll('[data-skills]')];
-    const usage = document.getElementById('skill-usage');
-
-    function highlight(skill) {
-        const hits = evidence.filter(el => el.dataset.skills.split(' ').includes(skill));
-        evidence.forEach(el => {
-            el.classList.toggle('is-hit', hits.includes(el));
-            el.classList.toggle('is-dim', !hits.includes(el));
+        pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+        pop.addEventListener('mouseleave', () => closePop());
+        hero.addEventListener('focusin', e => { const c = citeOf(e); if (c) openPop(c); });
+        hero.addEventListener('focusout', e => {
+            if (citeOf(e) && !(e.relatedTarget && pop.contains(e.relatedTarget))) closePop();
         });
-        if (usage) {
-            usage.innerHTML = hits.length
-                ? 'Used in: ' + hits.map(el => `<b>${el.dataset.name}</b>`).join(' · ')
-                : 'Used in coursework and side projects.';
-        }
-    }
-
-    function clearHighlight() {
-        evidence.forEach(el => el.classList.remove('is-hit', 'is-dim'));
-        document.querySelectorAll('.sk.is-active').forEach(b => b.classList.remove('is-active'));
-        if (usage) usage.textContent = '';
-    }
-
-    document.querySelectorAll('.sk').forEach(btn => {
-        btn.setAttribute('aria-pressed', 'false');
-        const on = () => highlight(btn.dataset.skill);
-        if (canHover) {
-            btn.addEventListener('mouseenter', on);
-            btn.addEventListener('mouseleave', () => { if (!btn.classList.contains('is-active')) clearHighlight(); });
-        }
-        btn.addEventListener('focus', on);
-        btn.addEventListener('blur', () => { if (!btn.classList.contains('is-active')) clearHighlight(); });
-        // click/tap pins the highlight so touch users can scroll to the evidence
-        btn.addEventListener('click', () => {
-            const wasActive = btn.classList.contains('is-active');
-            clearHighlight();
-            document.querySelectorAll('.sk').forEach(b => b.setAttribute('aria-pressed', 'false'));
-            if (!wasActive) {
-                btn.classList.add('is-active');
-                btn.setAttribute('aria-pressed', 'true');
-                highlight(btn.dataset.skill);
+        // Touch: the first tap opens the card (its link goes to the evidence); a tap elsewhere closes it
+        hero.addEventListener('click', e => {
+            const c = citeOf(e);
+            if (c && !canHover()) {
+                e.preventDefault();
+                if (openFor === c.dataset.src) closePop(true); else openPop(c);
             }
         });
-    });
+        document.addEventListener('click', e => {
+            if (openFor && !pop.contains(e.target) && !citeOf(e)) closePop(true);
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(true); });
+        addEventListener('resize', () => closePop(true));
+        document.addEventListener('langchange', () => closePop(true));
+    }
 
-    // ── Citation / anchor flashes ───────────────────────────
-    function flashTarget(id) {
-        const target = document.getElementById(id);
+    // Jumping to evidence flashes the target so the eye lands on it
+    document.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a || a.getAttribute('href').length < 2 || !(a.closest('.hero') || a.closest('.cite-pop'))) return;
+        if (a.classList.contains('cite') && !canHover()) return;
+        const target = document.querySelector(a.getAttribute('href'));
         if (!target) return;
+        closePop(true);
         target.classList.remove('flash');
         void target.offsetWidth;
         target.classList.add('flash');
-    }
-
-    document.addEventListener('click', e => {
-        const link = e.target.closest('a[href^="#"]');
-        if (!link) return;
-        const id = link.getAttribute('href').slice(1);
-        if (/^(xp|proj|pub)-/.test(id)) setTimeout(() => flashTarget(id), reduceMotion ? 0 : 450);
+        setTimeout(() => target.classList.remove('flash'), 1900);
     });
 
-    // ── Tile hover: cursor glow + subtle tilt (desktop) ─────
-    if (canHover && !reduceMotion) {
-        document.querySelectorAll('.tile').forEach(tile => {
-            tile.addEventListener('pointermove', e => {
-                const r = tile.getBoundingClientRect();
-                const x = (e.clientX - r.left) / r.width;
-                const y = (e.clientY - r.top) / r.height;
-                tile.style.setProperty('--mx', `${x * 100}%`);
-                tile.style.setProperty('--my', `${y * 100}%`);
-                if (!tile.classList.contains('tile-xl')) {
-                    tile.classList.add('tilt');
-                    tile.style.setProperty('--rx', `${(0.5 - y) * 4}deg`);
-                    tile.style.setProperty('--ry', `${(x - 0.5) * 4}deg`);
+    // ── Streaming answer ───────────────────────────────
+    let run = 0;
+    const stream = () => {
+        if (!answer || reduceMotion) return;
+        const id = ++run;
+
+        // Wrap each word in a span, keeping citations as single units
+        const units = [];
+        const walk = node => {
+            [...node.childNodes].forEach(child => {
+                if (child.nodeType === 3) {
+                    const frag = document.createDocumentFragment();
+                    child.textContent.split(/(\s+)/).forEach(part => {
+                        if (!part) return;
+                        if (/^\s+$/.test(part)) { frag.append(' '); return; }
+                        const w = document.createElement('span');
+                        w.className = 'w';
+                        w.textContent = part;
+                        frag.append(w);
+                        units.push(w);
+                    });
+                    child.replaceWith(frag);
+                } else if (child.classList && child.classList.contains('cite')) {
+                    units.push(child);
+                } else if (child.nodeType === 1) {
+                    walk(child);
                 }
             });
-            tile.addEventListener('pointerleave', () => {
-                tile.style.setProperty('--rx', '0deg');
-                tile.style.setProperty('--ry', '0deg');
-            });
-        });
+        };
+        walk(answer);
 
-        // magnetic pull on the contact email button (max ~6px)
-        document.querySelectorAll('.magnetic').forEach(btn => {
-            btn.addEventListener('pointermove', e => {
-                const r = btn.getBoundingClientRect();
-                const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-                const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-                btn.style.transform = `translate(${dx * 12}px, ${dy * 12}px)`;
-            });
-            btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-        });
+        const caret = document.createElement('span');
+        caret.className = 'caret';
+        caret.setAttribute('aria-hidden', 'true');
+
+        root.classList.add('streaming');
+        root.classList.remove('stream');
+
+        let i = 0;
+        const STEP = 26;
+        const tick = () => {
+            if (id !== run) return;
+            const u = units[i];
+            if (!u) { setTimeout(() => caret.remove(), 900); return; }
+            u.classList.add('on');
+            u.after(caret);
+            if (u.classList.contains('cite')) {
+                u.classList.add('is-hot');
+                setTimeout(() => u.classList.remove('is-hot'), 600);
+            }
+            i++;
+            setTimeout(tick, u.classList.contains('cite') ? STEP * 6 : STEP);
+        };
+        setTimeout(tick, 450);
+    };
+    if (root.classList.contains('stream')) stream();
+    document.addEventListener('langchange', () => {
+        if (reduceMotion) return;
+        stream();
+    });
+
+    // ── Copy buttons ───────────────────────────────────
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    const show = msg => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-on'), 2000);
+    };
+    const copy = async (text, msg) => {
+        try {
+            await navigator.clipboard.writeText(text);
+            show(msg);
+        } catch (e) {
+            show(text);
+        }
+    };
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-copy], [data-copy-bib]');
+        if (!btn) return;
+        if (btn.dataset.copy) return copy(btn.dataset.copy, say('copied'));
+        const tpl = document.getElementById(btn.dataset.copyBib);
+        if (tpl) copy(tpl.innerHTML.trim(), say('bib'));
+    });
+
+    // ── Genova local time ──────────────────────────────
+    const clock = document.getElementById('clock');
+    if (clock) {
+        const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' });
+        const update = () => { clock.textContent = fmt.format(new Date()); };
+        update();
+        setInterval(update, 30000);
     }
 
-    // ── Command palette (Ctrl/⌘ + K) ────────────────────────
-    const palette = document.getElementById('palette');
-    const input = document.getElementById('palette-input');
-    const list = document.getElementById('palette-list');
-    if (!palette || !input || !list) return;
+    // ── Screenshot carousels (live sites) ──────────────
+    // Auto-rotates every SHOT_MS while on screen (pauses on hover). The first time a visitor
+    // uses an arrow, a dot or a swipe, that carousel switches to manual for good.
+    const SHOT_MS = 2500;
+    const ARROW = d => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    document.querySelectorAll('[data-carousel]').forEach(box => {
+        const slides = [...box.querySelectorAll('.shot-stage img')];
+        const url = box.querySelector('.shot-url');
+        const stage = box.querySelector('.shot-stage');
+        if (slides.length < 2) return;
 
-    const go = hash => () => { location.hash = hash; flashTarget(hash.slice(1)); };
-    const commands = [
-        { label: 'Download resume', hint: 'resume', run: () => window.open('assets/docs/MohamedKhalil_CV.pdf', '_blank') },
-        { label: 'Email Khalil', hint: 'email', run: () => { location.href = 'mailto:mohamedkhalil.brik@aucegypt.edu'; } },
-        { label: 'Copy email address', hint: 'copy', run: () => copyText('mohamedkhalil.brik@aucegypt.edu', 'Email copied ✓') },
-        { label: 'Open LinkedIn', hint: 'linkedin', run: () => window.open('https://www.linkedin.com/in/mohamed-khalil-brik-457164183/', '_blank') },
-        { label: 'Open GitHub', hint: 'github', run: () => window.open('https://github.com/khalilbrikTN', '_blank') },
-        { label: 'Experience', hint: 'section', run: go('#experience') },
-        { label: 'Project: 3 production AI agents', hint: 'project', run: go('#proj-agents') },
-        { label: 'Project: immigration RAG chatbot', hint: 'project', run: go('#proj-diaspura') },
-        { label: 'Project: quantum AP selection (QUBO)', hint: 'project', run: go('#proj-qubo') },
-        { label: 'Project: emergency response LLM', hint: 'project', run: go('#proj-911') },
-        { label: 'Skills', hint: 'section', run: go('#skills') },
-        { label: 'Publications', hint: 'section', run: go('#research') },
-        { label: 'Copy BibTeX: IEEE QCNC 2026', hint: 'bibtex', run: () => document.querySelector('[data-copy-bib="bib-qcnc"]')?.click() },
-        { label: 'Contact', hint: 'section', run: go('#contact') },
-        { label: 'Blog', hint: 'page', run: () => { location.href = 'blog.html'; } },
-    ];
+        const dots = document.createElement('div');
+        dots.className = 'shot-dots';
+        dots.setAttribute('aria-hidden', 'true');
+        dots.innerHTML = slides.map(() => '<span></span>').join('');
+        const prev = document.createElement('button');
+        const next = document.createElement('button');
+        prev.type = next.type = 'button';
+        prev.className = 'shot-nav shot-prev';
+        next.className = 'shot-nav shot-next';
+        prev.innerHTML = ARROW('m15 18-6-6 6-6');
+        next.innerHTML = ARROW('m9 18 6-6-6-6');
+        const label = () => {
+            prev.setAttribute('aria-label', say('prev') || 'Previous screenshot');
+            next.setAttribute('aria-label', say('next') || 'Next screenshot');
+        };
+        label();
+        document.addEventListener('langchange', label);
+        box.append(prev, next, dots);
+        box.style.setProperty('--shot-ms', SHOT_MS + 'ms');
+        const marks = [...dots.children];
 
-    let filtered = commands;
-    let active = 0;
-    let lastFocus = null;
+        let i = 0, timer = null, visible = false, hovered = false, manual = false;
+        const show = n => {
+            slides[i].classList.remove('is-on');
+            marks[i].classList.remove('is-on');
+            i = (n + slides.length) % slides.length;
+            [slides[(i + 1) % slides.length], slides[(i - 1 + slides.length) % slides.length]]
+                .forEach(s => { if (s.loading === 'lazy') s.loading = 'eager'; });
+            slides[i].classList.add('is-on');
+            void marks[i].offsetWidth;
+            marks[i].classList.add('is-on');
+            if (url) {
+                url.classList.add('is-swapping');
+                setTimeout(() => { url.textContent = slides[i].dataset.url; url.classList.remove('is-swapping'); }, 150);
+            }
+        };
+        // Still rotates under reduced motion (a plain image swap, no zoom: see home.css)
+        const running = () => !manual && visible && !hovered && !document.hidden;
+        const schedule = () => {
+            clearTimeout(timer);
+            box.classList.toggle('is-paused', !running());
+            if (!running()) return;
+            marks[i].classList.remove('is-on');
+            void marks[i].offsetWidth;
+            marks[i].classList.add('is-on');
+            timer = setTimeout(() => { show(i + 1); schedule(); }, SHOT_MS);
+        };
+        const go = n => {
+            manual = true;
+            box.classList.add('is-manual');
+            show(n);
+            schedule();
+        };
 
-    function render() {
-        const q = input.value.trim().toLowerCase();
-        filtered = commands.filter(c => (c.label + ' ' + c.hint).toLowerCase().includes(q));
-        active = Math.min(active, Math.max(0, filtered.length - 1));
-        list.innerHTML = filtered.map((c, i) =>
-            `<li role="option" id="pal-${i}" aria-selected="${i === active}" data-i="${i}">${c.label}<span>${c.hint}</span></li>`
-        ).join('') || '<li aria-disabled="true">No matches</li>';
-        input.setAttribute('aria-activedescendant', filtered.length ? `pal-${active}` : '');
-    }
-
-    function openPalette() {
-        lastFocus = document.activeElement;
-        palette.hidden = false;
-        input.value = '';
-        active = 0;
-        render();
-        input.focus();
-    }
-
-    function closePalette() {
-        palette.hidden = true;
-        if (lastFocus) lastFocus.focus();
-    }
-
-    function runActive() {
-        const cmd = filtered[active];
-        if (!cmd) return;
-        closePalette();
-        cmd.run();
-    }
-
-    document.addEventListener('keydown', e => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        marks[0].classList.add('is-on');
+        // In right-to-left pages the arrows sit mirrored, so "previous" is still the start side
+        prev.addEventListener('click', () => go(i - 1));
+        next.addEventListener('click', () => go(i + 1));
+        marks.forEach((m, n) => m.addEventListener('click', () => go(n)));
+        box.addEventListener('keydown', e => {
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+            const fwd = (e.key === 'ArrowRight') !== (root.dir === 'rtl');
+            go(i + (fwd ? 1 : -1));
             e.preventDefault();
-            palette.hidden ? openPalette() : closePalette();
-        } else if (!palette.hidden && e.key === 'Escape') {
-            closePalette();
+        });
+
+        // Swipe on touch screens
+        let x0 = null, y0 = 0;
+        stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
+        stage.addEventListener('pointerup', e => {
+            if (x0 === null) return;
+            const dx = e.clientX - x0, dy = e.clientY - y0;
+            x0 = null;
+            if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+            const fwd = (dx < 0) !== (root.dir === 'rtl');
+            go(i + (fwd ? 1 : -1));
+        });
+        stage.addEventListener('pointercancel', () => { x0 = null; });
+
+        box.addEventListener('mouseenter', () => { hovered = true; schedule(); });
+        box.addEventListener('mouseleave', () => { hovered = false; schedule(); });
+        document.addEventListener('visibilitychange', schedule);
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([en]) => { visible = en.isIntersecting; schedule(); }, { threshold: 0.35 }).observe(box);
+        } else {
+            visible = true;
+            schedule();
         }
     });
 
-    document.querySelectorAll('[data-palette-open]').forEach(b => b.addEventListener('click', openPalette));
-    input.addEventListener('input', () => { active = 0; render(); });
-    input.addEventListener('keydown', e => {
-        if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % Math.max(1, filtered.length); render(); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + filtered.length) % Math.max(1, filtered.length); render(); }
-        else if (e.key === 'Enter') { e.preventDefault(); runActive(); }
-        else if (e.key === 'Tab') { e.preventDefault(); } // keep focus inside the dialog
-    });
-    list.addEventListener('click', e => {
-        const li = e.target.closest('li[data-i]');
-        if (!li) return;
-        active = +li.dataset.i;
-        runActive();
-    });
-    palette.addEventListener('click', e => { if (e.target === palette) closePalette(); });
+    // ── Contact form ───────────────────────────────────
+    // No server: after validation it opens the visitor's email app (or WhatsApp) with the
+    // message already written, addressed to me.
+    const form = document.getElementById('ct-form');
+    if (form) {
+        const TO = 'mohamedkhalil.brik@aucegypt.edu';
+        const WA_NUMBER = '393522282361';
+        const tt = k => (window.t ? window.t(k) : k);
+        const field = name => form.elements[name];
+        const fields = ['name', 'email', 'type', 'message'];
+        let tried = false;
+
+        const check = name => {
+            const el = field(name);
+            const v = el.value.trim();
+            let msg = '';
+            if (name === 'name' && !v) msg = tt('err.name');
+            if (name === 'email') msg = !v ? tt('err.email') : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : tt('err.emailbad'));
+            if (name === 'type' && !v) msg = tt('err.type');
+            if (name === 'message' && !v) msg = tt('err.msg');
+            el.closest('.f-field').classList.toggle('is-invalid', !!msg);
+            el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+            document.getElementById(el.getAttribute('aria-describedby')).textContent = msg;
+            return !msg;
+        };
+        const validate = () => {
+            tried = true;
+            const bad = fields.filter(n => !check(n));
+            if (bad.length) field(bad[0]).focus();
+            return !bad.length;
+        };
+        fields.forEach(n => {
+            const el = field(n);
+            el.addEventListener('blur', () => { if (tried || el.value.trim()) check(n); });
+            el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+                if (el.closest('.f-field').classList.contains('is-invalid')) check(n);
+            });
+        });
+
+        const compose = () => {
+            const opt = sel => sel.value ? sel.options[sel.selectedIndex].textContent.trim() : '';
+            const name = field('name').value.trim();
+            const sep = root.dataset.lang === 'fr' ? ' : ' : ': ';
+            const lines = [
+                `${tt('lbl.name')}${sep}${name}`,
+                `${tt('lbl.email')}${sep}${field('email').value.trim()}`,
+                `${tt('lbl.type')}${sep}${opt(field('type'))}`,
+            ];
+            const budget = opt(field('budget'));
+            if (budget) lines.push(`${tt('lbl.budget')}${sep}${budget}`);
+            return {
+                subject: `${tt('subj')} ${name} · ${opt(field('type'))}`,
+                body: lines.join('\n') + '\n\n' + field('message').value.trim(),
+            };
+        };
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!validate()) return;
+            const { subject, body } = compose();
+            show(tt('opening'));
+            if (window.track) window.track('form/email', 'Contact form sent by email');
+            location.href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+        document.getElementById('f-wa').addEventListener('click', () => {
+            if (!validate()) return;
+            const { subject, body } = compose();
+            show(tt('opening.wa'));
+            if (window.track) window.track('form/whatsapp', 'Contact form sent by WhatsApp');
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(subject + '\n\n' + body)}`, '_blank', 'noopener');
+        });
+        // Re-translate any visible errors when the language changes
+        document.addEventListener('langchange', () => {
+            fields.forEach(n => { if (field(n).closest('.f-field').classList.contains('is-invalid')) check(n); });
+        });
+    }
+
+    // ── Scroll reveal ──────────────────────────────────
+    const revealables = document.querySelectorAll('.rv');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                en.target.classList.add('in');
+                io.unobserve(en.target);
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        revealables.forEach(el => io.observe(el));
+    } else {
+        revealables.forEach(el => el.classList.add('in'));
+    }
 })();

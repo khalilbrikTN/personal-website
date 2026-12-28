@@ -12,23 +12,24 @@
     <meta property="og:url" content="https://khalilbriktn.github.io/personal-website/projects/Bac.html">
     <meta property="og:title" content="Tunisian Baccalaureate (Mathematics) | Mohamed Khalil Brik">
     <meta property="og:description" content="Mohamed Khalil Brik&#x27;s Tunisian Baccalaureate in the Mathematics track, July 2022: the foundation for a degree in computer science.">
-    <meta property="og:image" content="https://khalilbriktn.github.io/personal-website/assets/img/og-card.png">
+    <meta property="og:image" content="https://khalilbriktn.github.io/personal-website/assets/img/og-card-v2.png">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tunisian Baccalaureate (Mathematics)", "description": "Mohamed Khalil Brik's Tunisian Baccalaureate in the Mathematics track, July 2022: the foundation for a degree in computer science.", "url": "https://khalilbriktn.github.io/personal-website/projects/Bac.html", "author": {"@type": "Person", "name": "Mohamed Khalil Brik", "url": "https://khalilbriktn.github.io/personal-website/"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;800&display=swap">
-  <link rel="stylesheet" href="../assets/css/main.css?v=7" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css?v=6">
+    <link rel="stylesheet" href="../assets/css/main.css?v=8">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
   <link rel="stylesheet" href="../assets/css/article.css" />
   <style>
     /* Customizable CSS Variables for Academic Achievement Theme */
     :root {
-      --tunisia-red: #e11d48;
-      --academic-gold: #f59e0b;
-      --excellence-green: #059669;
-      --mathematics-blue: #3b82f6;
-      --shadow-tunisia: 0 4px 15px rgba(225, 29, 72, 0.3);
+      --tunisia-red: var(--accent);
+      --academic-gold: var(--accent);
+      --excellence-green: var(--live);
+      --mathematics-blue: var(--ink-2);
+      --shadow-tunisia: 0 4px 15px color-mix(in srgb, var(--accent) 30%, transparent);
     }
 
     .back-button {
@@ -43,26 +44,26 @@
     .achievement-card {
       background: linear-gradient(135deg,
           var(--tunisia-red) 0%,
-          #be123c 100%);
+          var(--accent) 100%);
       box-shadow: var(--shadow-tunisia);
     }
 
     .achievement-card.gold-card {
       background: linear-gradient(135deg,
           var(--academic-gold) 0%,
-          #d97706 100%);
+          var(--accent) 100%);
     }
 
     .achievement-card.excellence-card {
       background: linear-gradient(135deg,
           var(--excellence-green) 0%,
-          #047857 100%);
+          var(--live) 100%);
     }
 
     .achievement-card.math-card {
       background: linear-gradient(135deg,
           var(--mathematics-blue) 0%,
-          #1d4ed8 100%);
+          var(--ink-2) 100%);
     }
 
     .info-card {
@@ -103,7 +104,7 @@
       padding: 1.5rem;
       border-radius: 12px;
       text-align: center;
-      border: 2px solid #e2e8f0;
+      border: 2px solid var(--ink);
       transition: all 0.3s ease;
     }
 
@@ -116,8 +117,8 @@
     .curriculum-card.math-highlight {
       border-color: var(--mathematics-blue);
       background: linear-gradient(135deg,
-          rgba(59, 130, 246, 0.1) 0%,
-          rgba(29, 78, 216, 0.1) 100%);
+          color-mix(in srgb, var(--ink-2) 10%, transparent) 0%,
+          color-mix(in srgb, var(--ink-2) 10%, transparent) 100%);
     }
 
     .curriculum-card h4 {
@@ -173,8 +174,8 @@
     .results-table thead tr {
       background: linear-gradient(135deg,
           var(--tunisia-red) 0%,
-          #be123c 100%);
-      color: white;
+          var(--accent) 100%);
+      color: var(--ink);
     }
 
     .results-table th,
@@ -185,19 +186,19 @@
     }
 
     .results-table tbody tr {
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--ink);
       transition: background-color 0.2s ease;
     }
 
     .results-table tbody tr:hover {
-      background-color: rgba(255, 255, 255, 0.05);
+      background-color: color-mix(in srgb, var(--ink) 5%, transparent);
     }
 
     .results-table .final-row {
       background: linear-gradient(135deg,
           var(--tunisia-red) 0%,
-          #be123c 100%);
-      color: white;
+          var(--accent) 100%);
+      color: var(--ink);
       font-weight: bold;
     }
 
@@ -209,8 +210,8 @@
     /* Baccalaureate highlight section */
     .bac-highlight {
       background: linear-gradient(135deg,
-          rgba(225, 29, 72, 0.1) 0%,
-          rgba(190, 18, 60, 0.1) 100%);
+          color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+          color-mix(in srgb, var(--accent) 10%, transparent) 100%);
       padding: 2rem;
       border-radius: 15px;
       margin: 2rem 0;
@@ -227,7 +228,7 @@
     .bac-highlight p {
       font-size: 1.1rem;
       line-height: 1.6;
-      color: #4a5568;
+      color: var(--ink-2);
       max-width: 800px;
       margin: 0 auto;
     }
@@ -241,8 +242,8 @@
     /* Excellence showcase */
     .excellence-showcase {
       background: linear-gradient(135deg,
-          rgba(245, 158, 11, 0.1) 0%,
-          rgba(217, 119, 6, 0.1) 100%);
+          color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+          color-mix(in srgb, var(--accent) 10%, transparent) 100%);
       padding: 2rem;
       border-radius: 15px;
       margin: 2rem 0;
@@ -259,15 +260,16 @@
     /* Conclusion section */
     .conclusion-section {
       background: linear-gradient(135deg,
-          rgba(225, 29, 72, 0.15) 0%,
-          rgba(245, 158, 11, 0.15) 100%);
+          color-mix(in srgb, var(--accent) 15%, transparent) 0%,
+          color-mix(in srgb, var(--accent) 15%, transparent) 100%);
       border-color: var(--tunisia-red);
     }
   </style>
+    <link rel="stylesheet" href="../assets/css/pages.css?v=1">
 </head>
 
 <body>
-    <script src="../assets/js/site-chrome.js?v=3" data-offset></script>
+    <script src="../assets/js/site-chrome.js?v=11"></script>
   <!-- Cairo Status Widget -->
   <div id="status-widget" class="status-widget">
     <div class="status-indicator"></div>
@@ -293,7 +295,7 @@
         <div class="divider"></div>
       </header>
 
-      <img src="../Resources/bac.png" alt="Baccalaureate Achievement" class="article-image" />
+      <img src="../assets/img/bac.png" alt="Baccalaureate Achievement" class="article-image" />
 
       <!-- Key Achievements -->
       <div class="achievements-grid">

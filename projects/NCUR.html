@@ -12,23 +12,24 @@
     <meta property="og:url" content="https://khalilbriktn.github.io/personal-website/projects/NCUR.html">
     <meta property="og:title" content="NCUR 2025: LLMs for Emergency Response | Mohamed Khalil Brik">
     <meta property="og:description" content="Mohamed Khalil Brik presents “Using LLMs to Enhance Emergency Response Systems” at NCUR 2025 in Pittsburgh.">
-    <meta property="og:image" content="https://khalilbriktn.github.io/personal-website/assets/img/og-card.png">
+    <meta property="og:image" content="https://khalilbriktn.github.io/personal-website/assets/img/og-card-v2.png">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "NCUR 2025: LLMs for Emergency Response", "description": "Mohamed Khalil Brik presents “Using LLMs to Enhance Emergency Response Systems” at NCUR 2025 in Pittsburgh.", "url": "https://khalilbriktn.github.io/personal-website/projects/NCUR.html", "author": {"@type": "Person", "name": "Mohamed Khalil Brik", "url": "https://khalilbriktn.github.io/personal-website/"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;800&display=swap">
-  <link rel="stylesheet" href="../assets/css/main.css?v=7" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css?v=6">
+    <link rel="stylesheet" href="../assets/css/main.css?v=8">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
   <link rel="stylesheet" href="../assets/css/article.css" />
   <style>
     /* Customizable CSS Variables for Academic Research Theme */
     :root {
-      --research-primary: #2563eb;
-      --research-secondary: #1e40af;
-      --academic-gold: #f59e0b;
-      --success-green: #10b981;
-      --shadow-research: 0 4px 15px rgba(37, 99, 235, 0.3);
+      --research-primary: var(--ink-2);
+      --research-secondary: var(--ink-2);
+      --academic-gold: var(--accent);
+      --success-green: var(--live);
+      --shadow-research: 0 4px 15px color-mix(in srgb, var(--ink-2) 30%, transparent);
     }
 
     .back-button {
@@ -50,13 +51,13 @@
     .achievement-card.gold-card {
       background: linear-gradient(135deg,
           var(--academic-gold) 0%,
-          #d97706 100%);
+          var(--accent) 100%);
     }
 
     .achievement-card.success-card {
       background: linear-gradient(135deg,
           var(--success-green) 0%,
-          #059669 100%);
+          var(--live) 100%);
     }
 
     .info-card {
@@ -89,7 +90,7 @@
       padding: 1.5rem;
       border-radius: 12px;
       text-align: center;
-      border: 2px solid #e2e8f0;
+      border: 2px solid var(--ink);
       transition: all 0.3s ease;
     }
 
@@ -145,7 +146,7 @@
       background: linear-gradient(135deg,
           var(--research-primary) 0%,
           var(--research-secondary) 100%);
-      color: white;
+      color: var(--ink);
     }
 
     .tech-table th,
@@ -156,27 +157,27 @@
     }
 
     .tech-table tbody tr {
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--ink);
       transition: background-color 0.2s ease;
     }
 
     .tech-table tbody tr:hover {
-      background-color: rgba(255, 255, 255, 0.05);
+      background-color: color-mix(in srgb, var(--ink) 5%, transparent);
     }
 
     .tech-table .highlight-row {
       background: linear-gradient(135deg,
           var(--research-primary) 0%,
           var(--research-secondary) 100%);
-      color: white;
+      color: var(--ink);
       font-weight: bold;
     }
 
     /* Conference highlight section */
     .conference-highlight {
       background: linear-gradient(135deg,
-          rgba(37, 99, 235, 0.1) 0%,
-          rgba(30, 64, 175, 0.1) 100%);
+          color-mix(in srgb, var(--ink-2) 10%, transparent) 0%,
+          color-mix(in srgb, var(--ink-2) 10%, transparent) 100%);
       padding: 2rem;
       border-radius: 15px;
       margin: 2rem 0;
@@ -193,7 +194,7 @@
     .conference-highlight p {
       font-size: 1.1rem;
       line-height: 1.6;
-      color: #4a5568;
+      color: var(--ink-2);
       max-width: 800px;
       margin: 0 auto;
     }
@@ -218,7 +219,7 @@
 
     .poster-caption {
       font-style: italic;
-      color: #718096;
+      color: var(--muted);
       margin-top: 1rem;
       max-width: 700px;
       margin-left: auto;
@@ -236,7 +237,7 @@
     .networking-card {
       background: linear-gradient(145deg,
           var(--background-card) 0%,
-          rgba(255, 255, 255, 0.05) 100%);
+          color-mix(in srgb, var(--ink) 5%, transparent) 100%);
       padding: 1.5rem;
       border-radius: 12px;
       text-align: center;
@@ -251,7 +252,7 @@
     }
 
     .networking-description {
-      color: #718096;
+      color: var(--muted);
       font-size: 0.9rem;
     }
 
@@ -264,16 +265,16 @@
     /* Conclusion section */
     .conclusion-section {
       background: linear-gradient(135deg,
-          rgba(37, 99, 235, 0.15) 0%,
-          rgba(30, 64, 175, 0.15) 100%);
+          color-mix(in srgb, var(--ink-2) 15%, transparent) 0%,
+          color-mix(in srgb, var(--ink-2) 15%, transparent) 100%);
       border-color: var(--research-primary);
     }
 
     /* Special styling for mentorship emphasis */
     .mentorship-emphasis {
       background: linear-gradient(135deg,
-          rgba(245, 158, 11, 0.1) 0%,
-          rgba(217, 119, 6, 0.1) 100%);
+          color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+          color-mix(in srgb, var(--accent) 10%, transparent) 100%);
       border-left-color: var(--academic-gold);
     }
 
@@ -281,10 +282,11 @@
       color: var(--academic-gold);
     }
   </style>
+    <link rel="stylesheet" href="../assets/css/pages.css?v=1">
 </head>
 
 <body>
-    <script src="../assets/js/site-chrome.js?v=3" data-offset></script>
+    <script src="../assets/js/site-chrome.js?v=11"></script>
   <!-- Cairo Status Widget -->
   <div id="status-widget" class="status-widget">
     <div class="status-indicator"></div>
@@ -312,7 +314,7 @@
         <div class="divider"></div>
       </header>
 
-      <img src="../Resources/NCUR1.jpg" alt="NCUR 2025 Conference Presentation" class="article-image" />
+      <img src="../assets/img/NCUR1.jpg" alt="NCUR 2025 Conference Presentation" class="article-image" />
 
       <!-- Key Achievements -->
       <div class="achievements-grid">
@@ -630,7 +632,7 @@
       </div>
 
       <div class="poster-section">
-        <img src="../Resources/NCUR2.png"
+        <img src="../assets/img/NCUR2.png"
           alt="Research Poster - Using Large Language Models to Enhance Emergency Response Systems"
           class="poster-image" />
         <p class="poster-caption">

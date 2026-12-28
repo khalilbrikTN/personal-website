@@ -43,8 +43,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: rgba(6, 182, 212, 0.08);
-  border: 1px solid rgba(6, 182, 212, 0.2);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
   color: var(--primary-color);
   font-size: 0.8rem;
   font-weight: 600;
@@ -63,10 +63,10 @@
   position: sticky;
   top: 72px; /* sits flush under the fixed site-header */
   z-index: 100;
-  background: rgba(3, 7, 18, 0.9);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(16px) saturate(160%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 4%, transparent);
 }
 
 .res-quicknav-inner {
@@ -121,7 +121,7 @@
 /* ── Section ────────────────────────────────────────────────── */
 .res-section {
   padding: 4rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 5%, transparent);
   scroll-margin-top: 145px; /* header ~72px + quicknav ~48px + breathing room */
 }
 
@@ -140,8 +140,8 @@
   flex-shrink: 0;
   width: 52px;
   height: 52px;
-  background: rgba(6, 182, 212, 0.08);
-  border: 1px solid rgba(6, 182, 212, 0.18);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -179,8 +179,8 @@
   display: flex;
   flex-direction: column;
   gap: 0;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent);
   border-radius: 16px;
   padding: 1.5rem 1.75rem;
   text-decoration: none;
@@ -209,9 +209,9 @@
 
 .res-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(6, 182, 212, 0.3);
-  background: rgba(6, 182, 212, 0.04);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 20px rgba(6, 182, 212, 0.06);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 20px color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 .res-card:hover::before {
@@ -249,7 +249,7 @@
   gap: 0.4rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: rgba(6, 182, 212, 0.6);
+  color: color-mix(in srgb, var(--accent) 60%, transparent);
   letter-spacing: 0.01em;
   margin-top: auto;
   transition: color 0.2s ease;
@@ -276,21 +276,21 @@
 }
 
 .tag-beginner {
-  background: rgba(16, 185, 129, 0.12);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  background: color-mix(in srgb, var(--live) 12%, transparent);
+  color: var(--live);
+  border: 1px solid color-mix(in srgb, var(--live) 20%, transparent);
 }
 
 .tag-advanced {
-  background: rgba(99, 102, 241, 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .tag-mustuse {
-  background: rgba(6, 182, 212, 0.12);
-  color: #22d3ee;
-  border: 1px solid rgba(6, 182, 212, 0.25);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 /* ── Responsive ─────────────────────────────────────────────── */

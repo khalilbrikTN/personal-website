@@ -11,14 +11,15 @@
     <meta property="og:url" content="https://khalilbriktn.github.io/personal-website/academics.html">
     <meta property="og:title" content="Academics &amp; Research | Mohamed Khalil Brik">
     <meta property="og:description" content="Research, IEEE publications, blog posts, certifications and the academic journey of Mohamed Khalil Brik, AI Engineer and Erasmus Mundus M.Sc. student.">
-    <meta property="og:image" content="https://khalilbriktn.github.io/personal-website/assets/img/og-card.png">
+    <meta property="og:image" content="https://khalilbriktn.github.io/personal-website/assets/img/og-card-v2.png">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Academics & Research", "description": "Research, IEEE publications, blog posts, certifications and the academic journey of Mohamed Khalil Brik, AI Engineer and Erasmus Mundus M.Sc. student.", "url": "https://khalilbriktn.github.io/personal-website/academics.html", "about": {"@type": "Person", "name": "Mohamed Khalil Brik", "url": "https://khalilbriktn.github.io/personal-website/"}}</script>
     <link rel="icon" type="image/jpeg" href="assets/img/me.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;800&display=swap">
-    <link rel="stylesheet" href="assets/css/main.css?v=7">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+    <link rel="stylesheet" href="assets/css/site.css?v=6">
+    <link rel="stylesheet" href="assets/css/main.css?v=8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -60,25 +61,25 @@
             align-items: center;
             gap: 0.5rem;
             padding: 0.6rem 1.25rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
             border-radius: 50px;
             font-size: 0.875rem;
             color: var(--text-muted);
             text-decoration: none;
-            background: rgba(255, 255, 255, 0.03);
+            background: color-mix(in srgb, var(--ink) 3%, transparent);
             transition: all 0.25s ease;
         }
 
         .ac-quicknav a:hover {
             border-color: var(--primary-color);
             color: var(--primary-color);
-            background: rgba(6, 182, 212, 0.05);
+            background: color-mix(in srgb, var(--accent) 5%, transparent);
         }
 
         /* Sections */
         .ac-section {
             padding: 5rem 5%;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
             max-width: 1200px;
             margin: 0 auto;
         }
@@ -92,8 +93,8 @@
         }
 
         .ac-research-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: color-mix(in srgb, var(--ink) 3%, transparent);
+            border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
             padding: 2.5rem;
             border-radius: 20px;
             position: relative;
@@ -102,8 +103,8 @@
         }
 
         .ac-research-card:hover {
-            border-color: rgba(6, 182, 212, 0.3);
-            box-shadow: 0 12px 40px rgba(6, 182, 212, 0.07);
+            border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+            box-shadow: 0 12px 40px color-mix(in srgb, var(--accent) 7%, transparent);
         }
 
         .ac-research-card .accent-bar {
@@ -135,7 +136,7 @@
         }
 
         .ac-research-card .read-more {
-            color: white;
+            color: var(--ink);
             font-weight: 700;
             text-decoration: none;
             display: inline-flex;
@@ -165,8 +166,8 @@
             letter-spacing: 0.05em;
         }
 
-        .badge-research { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
-        .badge-blog     { background: rgba(6, 182, 212, 0.15); color: #06b6d4; }
+        .badge-research { background: color-mix(in srgb, var(--ink-2) 20%, transparent); color: var(--ink-2); }
+        .badge-blog     { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
 
         /* News / Project Cards */
         .news-grid {
@@ -186,7 +187,7 @@
 
         .cert-card {
             background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid color-mix(in srgb, var(--ink) 5%, transparent);
             border-radius: 14px;
             padding: 1.75rem;
             display: flex;
@@ -196,12 +197,12 @@
 
         .cert-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(6, 182, 212, 0.3);
+            border-color: color-mix(in srgb, var(--accent) 30%, transparent);
         }
 
         .cert-card-icon {
             width: 44px; height: 44px;
-            background: rgba(6, 182, 212, 0.08);
+            background: color-mix(in srgb, var(--accent) 8%, transparent);
             border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
             font-size: 1.2rem;
@@ -251,13 +252,13 @@
             letter-spacing: 0.1em;
             margin: 2.5rem 0 1rem;
             padding-bottom: 0.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
         }
 
         /* Map */
         .ac-map-section {
             padding: 5rem 5%;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            border-top: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
         }
 
         .ac-map-section .inner { max-width: 1200px; margin: 0 auto; }
@@ -266,7 +267,7 @@
             height: 420px;
             border-radius: 20px;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
             margin-top: 3rem;
         }
 
@@ -275,10 +276,11 @@
             .research-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <link rel="stylesheet" href="assets/css/pages.css?v=1">
 </head>
 
 <body class="main-page">
-    <script src="assets/js/site-chrome.js?v=3"></script>
+    <script src="assets/js/site-chrome.js?v=11"></script>
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
 
@@ -333,7 +335,7 @@
         <div class="blog-grid">
 
             <article class="project-card">
-                <img src="assets/img/logo_qcnc_2025.png" alt="IEEE QCNC 2026" class="project-img" style="object-fit: contain; background: #fff; padding: 1rem;">
+                <img src="assets/img/logo_qcnc_2025.png" alt="IEEE QCNC 2026" class="project-img" style="object-fit: contain; background: var(--surface); padding: 1rem;">
                 <div class="card-content">
                     <span class="article-type-badge badge-research">Research</span>
                     <span class="project-date">February, 2026</span>
@@ -411,7 +413,7 @@
         <div class="news-grid">
 
             <article class="project-card">
-                <img src="assets/img/logo_qcnc_2025.png" alt="IEEE QCNC 2026" class="project-img" style="object-fit: contain; background: #fff; padding: 1rem;">
+                <img src="assets/img/logo_qcnc_2025.png" alt="IEEE QCNC 2026" class="project-img" style="object-fit: contain; background: var(--surface); padding: 1rem;">
                 <div class="card-content">
                     <span class="project-date">February, 2026</span>
                     <h3>Paper Accepted at IEEE QCNC 2026</h3>
@@ -421,7 +423,7 @@
             </article>
 
             <article class="project-card">
-                <img src="assets/img/ICGHIT'26.png" alt="ICGHIT 2026" class="project-img" style="object-fit: contain; background: #fff; padding: 1rem;">
+                <img src="assets/img/ICGHIT'26.png" alt="ICGHIT 2026" class="project-img" style="object-fit: contain; background: var(--surface); padding: 1rem;">
                 <div class="card-content">
                     <span class="project-date">January 8, 2026</span>
                     <h3>Paper Accepted at ICGHIT 2026</h3>

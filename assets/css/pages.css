@@ -1,0 +1,60 @@
+/* Bridges the older content pages (projects/, posts/, blog, academics, ...) onto the
+   new design system. Loaded last on those pages; site.css provides the tokens. */
+
+:root {
+    --font-heading: var(--serif);
+    --font-body: var(--sans);
+    --gradient-text: linear-gradient(var(--accent), var(--accent));
+    --header-height: var(--header-h);
+    --glass: none;
+}
+
+body {
+    font-family: var(--sans);
+    background: var(--bg);
+    background-image: none;
+    color: var(--ink);
+}
+
+.ambient-orb, .whatsapp-fab, .status-widget { display: none !important; }
+
+h1, h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+}
+h3, h4, h5, h6, .brand-name {
+    font-family: var(--sans);
+    letter-spacing: -0.01em;
+}
+code, pre, kbd, .mono { font-family: var(--mono); }
+
+p, li { color: inherit; }
+a { transition: color .2s; }
+
+/* Calm down the old glass and glow */
+[class*="card"], [class*="-item"], .info-card, .table-container {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+[class*="card"]:hover { box-shadow: var(--shadow) !important; }
+
+/* Stat tiles on project pages: calm cards, serif numbers */
+.achievement-card,
+.achievement-card[class*="-card"] {
+    background: var(--surface) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--line) !important;
+    box-shadow: none !important;
+}
+.achievement-card:hover { transform: translateY(-2px); border-color: var(--line-2) !important; }
+.achievement-number {
+    font-family: var(--serif);
+    font-weight: 400 !important;
+    font-size: 2.6rem !important;
+    line-height: 1.05;
+    color: var(--ink) !important;
+}
+.achievement-text { color: var(--muted) !important; opacity: 1 !important; }
+.achievement-card i { color: var(--accent); }

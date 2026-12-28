@@ -36,17 +36,18 @@ body {
     text-align: center;
     margin-bottom: 3rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
 }
 
 .blog-title {
     font-size: 2.5rem;
     margin-bottom: 1rem;
     line-height: 1.2;
-    background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+    background: none;
+    color: var(--ink);
     -webkit-background-clip: text;
     background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: currentColor;
 }
 
 .blog-meta {
@@ -70,10 +71,10 @@ body {
 .pdf-container {
     width: 100%;
     height: 800px;
-    background: #1a1a1a;
+    background: var(--surface-2);
     border-radius: 8px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
@@ -86,7 +87,7 @@ body {
 .blog-footer {
     margin-top: 4rem;
     padding-top: 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
     text-align: center;
 }
 

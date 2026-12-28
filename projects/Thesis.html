@@ -12,36 +12,37 @@
     <meta property="og:url" content="https://khalilbriktn.github.io/personal-website/projects/Thesis.html">
     <meta property="og:title" content="Thesis: Quantum Optimization for Location Tracking | Mohamed Khalil Brik">
     <meta property="og:description" content="Mohamed Khalil Brik&#x27;s undergraduate thesis at AUC: quantum optimization (QUBO, D-Wave) for indoor location tracking systems.">
-    <meta property="og:image" content="https://khalilbriktn.github.io/personal-website/assets/img/og-card.png">
+    <meta property="og:image" content="https://khalilbriktn.github.io/personal-website/assets/img/og-card-v2.png">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Thesis: Quantum Optimization for Location Tracking", "description": "Mohamed Khalil Brik's undergraduate thesis at AUC: quantum optimization (QUBO, D-Wave) for indoor location tracking systems.", "url": "https://khalilbriktn.github.io/personal-website/projects/Thesis.html", "author": {"@type": "Person", "name": "Mohamed Khalil Brik", "url": "https://khalilbriktn.github.io/personal-website/"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;600;800&display=swap">
-  <link rel="stylesheet" href="../assets/css/main.css?v=7" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css?v=6">
+    <link rel="stylesheet" href="../assets/css/main.css?v=8">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
   <link rel="stylesheet" href="../assets/css/article.css" />
   <style>
     /* Custom Theme Overrides for Thesis Page */
     :root {
-      --primary-color: #667eea;
+      --primary-color: var(--accent);
       --secondary-color: #764ba2;
-      --quantum-blue: #0ea5e9;
-      --quantum-purple: #8b5cf6;
-      --quantum-pink: #ec4899;
-      --academic-gold: #f59e0b;
-      --shadow-medium: 0 4px 15px rgba(139, 92, 246, 0.3);
+      --quantum-blue: var(--accent);
+      --quantum-purple: var(--accent);
+      --quantum-pink: var(--accent);
+      --academic-gold: var(--accent);
+      --shadow-medium: 0 4px 15px color-mix(in srgb, var(--accent) 30%, transparent);
     }
 
     /* Achievement cards overrides */
     .achievement-card {
       background: linear-gradient(135deg, var(--quantum-purple) 0%, var(--quantum-pink) 100%);
-      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+      box-shadow: 0 4px 15px color-mix(in srgb, var(--accent) 30%, transparent);
     }
 
     .achievement-card.quantum-card {
       background: linear-gradient(135deg, var(--quantum-blue) 0%, var(--quantum-purple) 100%);
-      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+      box-shadow: 0 4px 15px color-mix(in srgb, var(--accent) 30%, transparent);
     }
 
     .info-card {
@@ -69,7 +70,7 @@
 
     /* Thesis specific */
     .abstract-highlight {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 100%);
       padding: var(--spacing-large);
       border-radius: var(--border-radius-large);
       margin: var(--spacing-large) 0;
@@ -101,11 +102,11 @@
 
     .download-btn {
       background: linear-gradient(135deg, var(--quantum-purple), var(--quantum-pink));
-      box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+      box-shadow: 0 4px 15px color-mix(in srgb, var(--accent) 40%, transparent);
     }
 
     .download-btn:hover {
-      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.6);
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 60%, transparent);
     }
 
     .project-card h4 {
@@ -121,7 +122,7 @@
     }
 
     .conclusion-section {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 15%, transparent) 0%, color-mix(in srgb, var(--accent) 15%, transparent) 100%);
       border-color: var(--quantum-purple);
     }
 
@@ -141,10 +142,11 @@
       }
     }
   </style>
+    <link rel="stylesheet" href="../assets/css/pages.css?v=1">
 </head>
 
 <body>
-    <script src="../assets/js/site-chrome.js?v=3" data-offset></script>
+    <script src="../assets/js/site-chrome.js?v=11"></script>
   <!-- Cairo Status Widget -->
   <div id="status-widget" class="status-widget">
     <div class="status-indicator"></div>
@@ -328,7 +330,7 @@
             Download the complete thesis paper with detailed research findings,
             methodology, and analysis.
           </p>
-          <a href="../Resources/Thesis/Thesis Paper.pdf" class="download-btn" download>
+          <a href="../assets/docs/Thesis Paper.pdf" class="download-btn" download>
             <i class="fas fa-download"></i> Download Paper
           </a>
         </div>
@@ -339,7 +341,7 @@
             Access the presentation slides used during the thesis defense and
             research showcase.
           </p>
-          <a href="../Resources/Thesis/Thesis Presentation.pdf" class="download-btn" download>
+          <a href="../assets/docs/Thesis Presentation.pdf" class="download-btn" download>
             <i class="fas fa-download"></i> Download Slides
           </a>
         </div>

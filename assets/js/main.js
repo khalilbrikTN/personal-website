@@ -1,53 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Header Scroll Logic
-    const header = document.querySelector('.site-header');
-    
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-        }
-    });
-
-    // Mobile Navigation Logic
-    const mobileToggle = document.querySelector('.mobile-nav-toggle');
-    const navOverlay = document.querySelector('.nav-overlay');
-    const closeMenuBtn = document.querySelector('.close-menu');
-    const navLinks = document.querySelectorAll('.nav-links-overlay a, .nav-desktop a');
-
-    function openMenu() {
-        navOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
-    }
-
-    function closeMenu() {
-        navOverlay.classList.remove('active');
-        document.body.style.overflow = '';
-        if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
-    }
-
-    function toggleMenu() {
-        if (navOverlay.classList.contains('active')) {
-            closeMenu();
-        } else {
-            openMenu();
-        }
-    }
-
-    if (mobileToggle) {
-        mobileToggle.addEventListener('click', toggleMenu);
-    }
-
-    if (closeMenuBtn) {
-        closeMenuBtn.addEventListener('click', closeMenu);
-    }
-
-    // Close menu when clicking a link
-    navLinks.forEach(link => {
-        link.addEventListener('click', closeMenu);
-    });
+    // Header, mobile menu and theme now live in site-chrome.js
 
     // Local Status Logic (Genova, Europe/Rome)
     function updateCairoStatus() {
